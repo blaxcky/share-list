@@ -1,0 +1,35 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "lists": {
+      "$list": {
+        ".read": "$list.matches(/^[0-9]{12}$/)",
+        ".write": "$list.matches(/^[0-9]{12}$/) && !data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['title', 'createdAt'])",
+        "title": {
+          ".write": "data.parent().child('createdAt').exists() && newData.exists()",
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+        },
+        "createdAt": {
+          ".validate": "newData.val() === now"
+        },
+        "items": {
+          "$item": {
+            ".write": "data.parent().parent().child('createdAt').exists() && (!newData.exists() || newData.child('text').exists())",
+            ".validate": "newData.hasChildren(['text', 'done'])",
+            "text": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+            },
+            "done": { ".validate": "newData.isBoolean()" },
+            "section": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+            },
+            "$other": { ".validate": false }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

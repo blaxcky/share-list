@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Einkaufsliste teilen</title>
+  <meta name="description" content="Checkliste einfügen, Link teilen, gemeinsam abhaken.">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#eef3ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101613" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23157347'/%3E%3Cpath d='M9 16.5l5 5 9.5-11' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <noscript><p class="notice">Diese Seite braucht JavaScript.</p></noscript>
+
+  <main id="home" hidden>
+    <h1>Einkaufsliste teilen</h1>
+    <p class="lead">Liste einfügen, Link verschicken, gemeinsam abhaken.</p>
+    <p id="setup" class="notice" hidden>Noch keine Datenbank verbunden. Trage ihre Adresse in <code>config.js</code> ein, die README erklärt wie.</p>
+
+    <form id="create">
+      <div class="label-row">
+        <label for="source">Deine Checkliste</label>
+        <button type="button" class="text-button" id="example">Beispiel einfügen</button>
+      </div>
+      <textarea id="source" rows="11" autocapitalize="sentences" spellcheck="false" placeholder="- [ ] Milch&#10;- [ ] Brot&#10;- [ ] Äpfel"></textarea>
+      <button class="primary" id="create-button">Leere Liste erstellen</button>
+    </form>
+
+    <section id="recent" hidden>
+      <h2>Zuletzt geöffnet</h2>
+      <ul class="card" id="recent-lists"></ul>
+    </section>
+  </main>
+
+  <main id="list" hidden>
+    <header>
+      <nav>
+        <a class="text-button" href="#">Neue Liste</a>
+        <button class="share" id="share">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 12v7h14v-7"/></svg>
+          Teilen
+        </button>
+      </nav>
+      <h1><input id="title" aria-label="Titel der Liste" maxlength="80" enterkeyhint="done" autocomplete="off"></h1>
+      <div class="meta">
+        <span id="progress"></span>
+        <span id="status" role="status"></span>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    </header>
+
+    <div id="open"></div>
+    <p id="empty" hidden></p>
+
+    <section id="done-section" hidden>
+      <div class="label-row">
+        <h2>Erledigt</h2>
+        <button class="text-button" id="clear-done">Erledigte löschen</button>
+      </div>
+      <ul class="card" id="done"></ul>
+    </section>
+
+    <div class="more">
+      <button class="text-button" id="paste">Mehrere einfügen</button>
+      <button class="text-button" id="copy">Als Markdown kopieren</button>
+    </div>
+
+    <form id="add">
+      <input id="new-item" aria-label="Neuer Eintrag" placeholder="Eintrag hinzufügen" maxlength="200" enterkeyhint="done" autocomplete="off" autocapitalize="sentences">
+      <button aria-label="Hinzufügen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    </form>
+  </main>
+
+  <main id="message" hidden>
+    <h1 id="message-title"></h1>
+    <p class="lead" id="message-text"></p>
+    <button class="primary" id="retry" hidden>Erneut versuchen</button>
+    <a class="text-button" id="message-home" href="#">Neue Liste erstellen</a>
+  </main>
+
+  <dialog id="paste-dialog" aria-labelledby="paste-title">
+    <form method="dialog">
+      <h2 id="paste-title">Mehrere Einträge einfügen</h2>
+      <textarea id="paste-source" rows="8" aria-labelledby="paste-title" spellcheck="false" placeholder="- [ ] Nudeln&#10;- [ ] Tomaten"></textarea>
+      <div class="dialog-actions">
+        <button value="cancel" class="text-button" formnovalidate>Abbrechen</button>
+        <button value="add" class="primary" id="paste-button">Hinzufügen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" hidden><span></span><button hidden>Rückgängig</button></div>
+</body>
+</html>
